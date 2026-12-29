@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Prism settings</title>
+    <link rel="stylesheet" href="../ui/glass.css" />
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <div class="page">
+      <header class="hero glass">
+        <img src="../icons/prism.svg" alt="" width="44" height="44" />
+        <div>
+          <h1>Prism</h1>
+          <p class="muted">Private AI browsing. Local by default, your own cloud AI when you want it, no telemetry ever.</p>
+        </div>
+        <span id="saved" class="pill" hidden>Saved</span>
+      </header>
+
+      <section class="glass panel">
+        <h2>AI assistant</h2>
+        <div class="segmented" role="radiogroup" aria-label="Where AI runs">
+          <label><input type="radio" name="mode" value="local" /> <span>On this device</span></label>
+          <label><input type="radio" name="mode" value="cloud" /> <span>My cloud AI</span></label>
+        </div>
+
+        <div id="local-section" class="provider-box">
+          <div class="grid">
+            <label>Local engine
+              <select id="local-provider">
+                <option value="ollama">Ollama</option>
+                <option value="lmstudio">LM Studio</option>
+                <option value="custom">Custom server (OpenAI-compatible)</option>
+              </select>
+            </label>
+            <label>Server address <input id="local-url" spellcheck="false" /></label>
+            <label>Model
+              <span class="inline"><input id="local-model" list="local-models" spellcheck="false" /><button type="button" id="local-find">Find models</button></span>
+              <datalist id="local-models"></datalist>
+            </label>
+            <label id="local-key-row">API key (optional) <input id="local-key" type="password" autocomplete="off" /></label>
+          </div>
+          <p id="local-help" class="muted small"></p>
+        </div>
+
+        <div id="cloud-section" class="provider-box">
+          <div class="grid">
+            <label>Provider
+              <select id="cloud-provider">
+                <option value="openrouter">OpenRouter (sign in with your account)</option>
+                <option value="openai">OpenAI</option>
+                <option value="anthropic">Anthropic (Claude)</option>
+                <option value="gemini">Google Gemini</option>
+              </select>
+            </label>
+            <div id="cloud-auth">
+              <div id="oauth-row" class="inline">
+                <button type="button" id="signin" class="primary">Sign in with OpenRouter</button>
+                <span id="signin-status" class="muted small"></span>
+                <button type="button" id="signout" hidden>Sign out</button>
+              </div>
+              <label id="key-row">API key <input id="cloud-key" type="password" autocomplete="off" placeholder="Stored only on this device" /></label>
+            </div>
+            <label>Model
+              <span class="inline"><input id="cloud-model" list="cloud-models" spellcheck="false" /><button type="button" id="cloud-find">Find models</button></span>
+              <datalist id="cloud-models"></datalist>
+            </label>
+          </div>
+          <p id="cloud-help" class="muted small"></p>
+        </div>
+
+        <label class="check consent" id="consent-row"><input type="checkbox" id="cloud-consent" /> Send my requests to this provider. Prism has no servers of its own; requests go straight from this browser to the provider you choose, under its privacy policy.</label>
+
+        <div class="inline">
+          <button type="button" id="test">Test connection</button>
+          <span id="test-result" class="small"></span>
+        </div>
+      </section>
+
+      <section class="glass panel">
+        <h2>Privacy</h2>
+        <ul class="promises">
+          <li>No telemetry, analytics or crash reports. Prism makes no network requests except to the AI you pick.</li>
+          <li>Pages are read only when you ask about them, and you can see exactly what was sent.</li>
+          <li>Conversations are never saved. Keys and settings stay on this device and are never synced.</li>
+        </ul>
+        <label class="check"><input type="checkbox" id="redact" /> Hide emails, phone numbers, card and ID numbers before sending a page to cloud AI</label>
+        <label class="check"><input type="checkbox" id="private-cloud" /> Allow cloud AI in private windows</label>
+        <label class="check"><input type="checkbox" id="sort-urls" /> Send full page addresses when organizing tabs (otherwise only titles and site names)</label>
+        <div class="grid">
+          <label>Never send these sites to cloud AI (one per line)
+            <textarea id="never" rows="4" spellcheck="false"></textarea>
+          </label>
+          <label>Max page text sent (characters)
+            <input id="max-chars" type="number" min="1000" max="100000" step="1000" />
+          </label>
+        </div>
+      </section>
+
+      <section class="glass panel">
+        <h2>Colors</h2>
+        <div id="palettes" class="palettes"></div>
+        <div class="custom-row">
+          <span>Custom</span>
+          <input type="color" id="cust-0" />
+          <input type="color" id="cust-1" />
+          <input type="color" id="cust-2" />
+          <button type="button" id="shuffle">Shuffle</button>
+        </div>
+        <div class="grid">
+          <label>Glass
+            <input type="range" id="glass" min="0" max="1" step="0.05" />
+          </label>
+          <div class="segmented" role="radiogroup" aria-label="Brightness">
+            <label><input type="radio" name="dark" value="1" /> <span>Dark</span></label>
+            <label><input type="radio" name="dark" value="0" /> <span>Light</span></label>
+          </div>
+        </div>
+        <label class="check"><input type="checkbox" id="apply-browser" /> Color the browser window, tabs and toolbars</label>
+        <label class="check"><input type="checkbox" id="adapt-site" /> Tint the window with each site's own brand color</label>
+      </section>
+    </div>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

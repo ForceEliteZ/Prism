@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Prism</title>
+    <link rel="stylesheet" href="../ui/glass.css" />
+    <link rel="stylesheet" href="sidebar.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <header class="glass bar">
+      <img src="../icons/prism.svg" alt="" width="22" height="22" />
+      <span id="provider" class="pill" title="Where your requests go"><span class="dot"></span><span id="provider-label">…</span></span>
+      <button id="settings" class="icon" title="Settings" aria-label="Settings">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </header>
+
+    <div class="scroll">
+    <section class="glass card">
+      <div class="row head">
+        <h2>Tabs</h2>
+        <span id="tab-count" class="muted"></span>
+      </div>
+      <div class="row wrap">
+        <button id="organize" class="primary">Organize with AI</button>
+        <button id="by-site">By site</button>
+        <button id="dupes">Close duplicates</button>
+        <button id="ungroup">Ungroup</button>
+      </div>
+      <div id="tab-result" class="result" hidden></div>
+    </section>
+
+    <section class="glass card">
+      <div class="row head">
+        <h2>This page</h2>
+        <label class="switch"><input type="checkbox" id="use-page" checked /> Read page</label>
+      </div>
+      <div id="page-title" class="page-title muted">No page</div>
+      <div id="permission" class="notice" hidden>
+        Prism only reads a page when you ask it something about it.
+        <button id="grant">Allow reading pages</button>
+      </div>
+      <div class="row wrap chips">
+        <button data-prompt="Summarize this page in 5 short bullet points.">Summarize</button>
+        <button data-prompt="What are the key facts, numbers and claims on this page?">Key points</button>
+        <button data-prompt="Explain the selected text simply. If nothing is selected, explain the main idea of the page.">Explain</button>
+        <button data-prompt="Is this page trustworthy? Point out signs of scams, misleading claims, dark patterns or heavy tracking, and say how confident you are.">Is it legit?</button>
+      </div>
+    </section>
+
+    <main id="chat" class="chat" aria-live="polite">
+      <div class="empty muted">Ask anything about the page you're on. With a local model, nothing leaves this device.</div>
+    </main>
+    </div>
+
+    <form id="composer" class="glass composer">
+      <textarea id="input" rows="2" placeholder="Ask about this page…"></textarea>
+      <div class="row">
+        <button type="button" id="clear" title="Clear conversation">Clear</button>
+        <span class="spacer"></span>
+        <button type="button" id="stop" hidden>Stop</button>
+        <button type="submit" id="send" class="primary">Send</button>
+      </div>
+    </form>
+
+    <script type="module" src="sidebar.js"></script>
+  </body>
+</html>

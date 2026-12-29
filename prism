@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# One command: set up Prism and open Firefox.
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+cd "$ROOT"
+
+if ! command -v node >/dev/null 2>&1; then
+  echo "Prism  Node.js 18+ is required. Install it from https://nodejs.org and run ./prism again." >&2
+  exit 1
+fi
+
+exec node "$ROOT/scripts/prism.js" "$@"

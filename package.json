@@ -1,0 +1,19 @@
+{
+  "name": "prism-browser",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Privacy-first AI browser built on Firefox: local AI page assistant, AI tab groups and liquid-glass themes.",
+  "type": "module",
+  "license": "MPL-2.0",
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "lint": "web-ext lint --source-dir extension",
+    "start": "node scripts/prism.js",
+    "dev": "./scripts/dev.sh",
+    "build": "web-ext build --source-dir extension --artifacts-dir dist --overwrite-dest",
+    "pack": "./scripts/pack.sh"
+  },
+  "devDependencies": {
+    "web-ext": "^8.3.0"
+  }
+}

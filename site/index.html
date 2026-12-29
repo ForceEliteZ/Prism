@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Download Prism</title>
+    <meta name="description" content="Download Prism, a privacy-first AI browser add-on for Firefox. One command sets it up and opens it." />
+    <meta property="og:title" content="Prism" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="prism.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main>
+      <header class="hero glass">
+        <img src="prism.svg" alt="" width="56" height="56" />
+        <div>
+          <p class="eyebrow">Prism 0.1.0</p>
+          <h1>Private AI browsing, ready in one command</h1>
+          <p class="lede">Download Prism, unzip it, and run the launcher. It installs what is missing, opens Firefox with the Prism profile, and starts local AI when it can.</p>
+        </div>
+      </header>
+
+      <section class="grid">
+        <article class="glass card">
+          <h2>Download</h2>
+          <p class="muted">The full package includes the launcher, the Firefox add-on, and the privacy profile.</p>
+          <div class="actions">
+            <a class="btn primary" id="download-full" href="downloads/Prism-0.1.0.zip" download>Download Prism</a>
+            <a class="btn" href="downloads/prism-0.1.0.xpi" download>Add-on only (.xpi)</a>
+          </div>
+          <p class="fine">Needs Firefox 139+ and Node.js 18+. Local AI uses Ollama and stays on your computer.</p>
+        </article>
+
+        <article class="glass card">
+          <h2>Run it</h2>
+          <ol>
+            <li>Unzip <strong>Prism-0.1.0.zip</strong>.</li>
+            <li>Open a terminal in that folder.</li>
+            <li>Run the command for your computer:</li>
+          </ol>
+          <div class="cmd">
+            <code id="run-cmd">./prism</code>
+            <button type="button" id="copy-cmd">Copy</button>
+          </div>
+          <p class="muted" id="os-note">macOS and Linux: <code>./prism</code>. On a Mac, run it from Terminal. Windows: <code>prism.cmd</code>.</p>
+        </article>
+      </section>
+
+      <section class="glass card">
+        <h2>What the launcher does</h2>
+        <ul class="steps">
+          <li>Installs Prism’s Node dependencies</li>
+          <li>Finds Firefox, or downloads a current build on Linux</li>
+          <li>Starts Ollama for this session and downloads <code>llama3.2:3b</code> for on-device AI</li>
+          <li>Opens Firefox with telemetry off, tracking protection on, and Prism loaded</li>
+          <li>Stops Ollama when you close Prism, unless it was already running</li>
+        </ul>
+        <p class="muted">After Firefox opens: allow page reading in the sidebar, then click Summarize. <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> opens the assistant.</p>
+      </section>
+
+      <section class="glass card">
+        <h2>Add-on only</h2>
+        <p>If you already use Firefox and just want the extension:</p>
+        <ol>
+          <li>Open <code>about:debugging</code></li>
+          <li>Click <strong>This Firefox</strong></li>
+          <li>Click <strong>Load Temporary Add-on…</strong> and choose <code>prism-0.1.0.xpi</code></li>
+        </ol>
+        <p class="muted">Unsigned add-ons stay loaded until Firefox restarts. The full package is the better way to keep Prism running.</p>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
